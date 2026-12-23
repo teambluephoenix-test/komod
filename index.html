@@ -1,0 +1,77 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Комод • исходная конструкция</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:16px;max-width:1080px;background:#f4f4ef;color:#203638;font:15px/1.5 system-ui,sans-serif;accent-color:#00796d}h1,h2,p{margin:0 0 10px}h1{font-size:26px}h2{font-size:18px}small,p{color:#536668}main,section{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin-bottom:14px}article,aside{background:white;border-radius:17px;padding:17px;min-width:0}article{padding:9px}#stage{height:clamp(300px,54vh,510px);position:relative;overflow:hidden;touch-action:none;cursor:grab;background:radial-gradient(#fff,#e4ebe9);border-radius:11px}#world,#world div{position:absolute;transform-style:preserve-3d}#world{top:50%;left:50%}#world i{position:absolute;display:block;border:1px solid #34241155;transform-origin:0 0;backface-visibility:hidden}nav,.opts{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}button{border:0;border-radius:9px;background:#e8efed;color:#174143;padding:10px;font:inherit;cursor:pointer}button:hover,button:active,.primary{background:#09695e;color:white}label{display:flex;gap:5px;align-items:center;min-height:34px}input[type=range]{min-width:40px;width:100%;flex:1;height:30px}output{width:63px;text-align:right;font-variant-numeric:tabular-nums}hr{border:0;border-top:1px solid #dfe6e2;margin:16px 0}table{border-collapse:collapse;width:100%}td,th{padding:7px 0;border-bottom:1px solid #eee;text-align:left}td:last-child,th:last-child{text-align:right;font-weight:600}#info{position:absolute;bottom:7px;left:8px;font-size:12px;background:#ffffffec;padding:4px 8px;border-radius:6px}.blue{color:#116eaa}svg{width:100%;max-height:300px} @media(max-width:740px){main,section{grid-template-columns:1fr}body{padding:9px}button{font-size:14px;padding:9px}nav{justify-content:center}#stage{height:42vh;min-height:300px}}
+</style>
+<h1>Комод · исходная конструкция</h1><p>Четыре ящика • нумерация снизу вверх • размеры в мм</p>
+<main><article><div id="stage"><div id="world"></div><span id="info">Проём 866 × 887 × 417 мм</span></div>
+<nav><button class="primary">3D</button><button>Спереди</button><button>Сбоку</button><button>Сверху</button><button>Сброс</button></nav>
+<small>Поверните модель пальцем или мышью.</small><noscript>Для вращения откройте файл в браузере с JavaScript.</noscript></article>
+<aside><h2>Выдвижение ящиков</h2><div id="sliders"></div><nav><button id="closeAll">Закрыть все</button><button id="inspect">Показать крепления</button></nav>
+<hr><h2>Вид модели</h2><div class="opts"><label><input id="shell" type="checkbox" checked>Корпус</label><label><input id="front" type="checkbox" checked>Фасады</label><label><input id="drawers" type="checkbox" checked>Ящики</label><label><input id="rails" type="checkbox" checked>Направляющие</label><label><input id="dims" type="checkbox" checked>Размеры</label></div>
+<label>Масштаб<input id="zoom" type="range" min="60" max="200" value="100"><output id="pct">100%</output></label></aside></main>
+<section><aside><h2>Обмеры</h2><table>
+<tr><td>Ширина проёма снизу / в центре / сверху</td><td>867 / 869 / 866</td></tr>
+<tr><td>Высота по краям / в центре</td><td>887 / 886</td></tr>
+<tr><td>Глубина проёма</td><td>417</td></tr>
+<tr><td>Ящик без фасада, Ш × В × Г</td><td>843 × 180 × 401</td></tr>
+<tr><td>Высота фасада</td><td>223</td></tr>
+<tr><td>Выступ сверху / снизу по замеру</td><td>19 / 25</td></tr>
+<tr><td>Фанера под ящиком</td><td>≈ 3</td></tr>
+<tr><td>Планка на ящике № 3</td><td>23</td></tr>
+<tr><td>Отступ планки сверху / снизу без фанеры</td><td>79 / 77</td></tr></table>
+<hr><h2>Что принято условно</h2><p>Для модели взят проём шириной 866 и высотой 887. Нижний выступ фасада принят равным 24, чтобы сумма совпала с высотой 223.</p>
+<small>Ширина фасада 894, толщина фасада 18, стенки 16, форма ручек и профилей, ход и высоты посадки ящиков показаны ориентировочно. Для сверления нужна отдельная разметка.</small></aside>
+<aside><h2>Крепления на боковине</h2><p>От внутреннего дна до прямой нижней кромки планки.</p>
+<svg viewBox="0 0 320 316" font-family="system-ui" font-size="14" fill="#203638">
+<rect x="57" y="12" width="136" height="288" fill="#f3e7d6" stroke="#ad9374"/>
+<path d="M47 12H36V300H47" fill="none" stroke="#465b5c"/><text transform="translate(25 172) rotate(-90)">887</text>
+<g fill="white" stroke="#839290"><rect x="58" y="291.56" width="130" height="6.82"/><rect x="58" y="218.18" width="130" height="6.82"/><rect x="58" y="144.47" width="130" height="6.82" stroke-dasharray="4 2"/><rect x="58" y="72.06" width="130" height="6.82"/></g>
+<rect x="58" y="116.87" width="130" height="13.96" fill="#307dae"/>
+<text x="202" y="302">№ 1 · 5</text><text x="202" y="229">№ 2 · 231</text><text x="202" y="156">№ 3 · 458</text><text x="202" y="132" fill="#116eaa">№ 3 · 521</text><text x="202" y="83">№ 4 · 681</text></svg>
+<p>Белые роликовые направляющие высотой 21. Пунктиром отмечена старая планка третьего ящика, которая уже не используется.</p><p class="blue">Синим показана металлическая направляющая высотой 43 на третьем ящике.</p></aside></section>
+<script>
+const $=id=>document.getElementById(id),world=$('world'),stage=$('stage'),groups=[],rows=[];
+function group(parent=world){let d=document.createElement('div');parent.append(d);return d}
+function box(parent,x,y,z,w,h,d,color){
+ let b=group(parent);b.style.transform='translate3d('+(x+w/2-433)+'px,'+(443.5-y-h/2)+'px,'+(170-z-d/2)+'px)';
+ for(let [W,H,D,rot,k] of [[w,h,d,'rotateY(0deg)',1],[w,h,d,'rotateY(180deg)',.86],[d,h,w,'rotateY(90deg)',.81],[d,h,w,'rotateY(-90deg)',.9],[w,d,h,'rotateX(90deg)',1.12],[w,d,h,'rotateX(-90deg)',.68]]){
+ let face=document.createElement('i');face.style.cssText='width:'+W+'px;height:'+H+'px;transform:'+rot+' translateZ('+D/2+'px) translate(-50%,-50%);background:rgb('+color.map(n=>Math.round(n*k)).join(',')+')';b.append(face)}
+}
+let wood=[188,141,100],oak=[211,170,127],birch=[229,207,175],white=[250,250,246],steel=[53,130,177],shell=group(),fixed=group();
+for(let x of [-16,866])box(shell,x,-16,0,16,919,417,wood);
+for(let y of [-16,887])box(shell,0,y,0,866,16,417,oak);
+box(shell,0,0,417,866,887,3,wood);
+for(let i=3;i>=0;i--){
+ let row=group(),body=group(row),front=group(row),track=group(row),base=5+226*i;
+ groups.push([body,front,track]);rows.push(row);
+ box(body,11.5,base-3,0,843,3,401,birch);
+ for(let x of [11.5,838.5])box(body,x,base,0,16,180,401,birch);
+ for(let z of [0,385])box(body,27.5,base,z,811,180,16,birch);
+ box(front,-14,base-24,-18,894,223,18,oak);
+ for(let x of [360,498])box(front,x,base+82,-40,8,10,22,[74,80,81]);
+ box(front,353,base+81,-48,160,12,8,[67,73,73]);
+ for(let x of [0,862]){
+ box(fixed,x,[5,231,458,681][i],4,4,21,390,white);
+ if(i===2)box(fixed,x,521,0,4,43,400,steel);
+ box(track,x?854.5:7.5,base+(i===2?77:0),3,4,i===2?23:21,390,i===2?[147,193,222]:white)}
+ $('sliders').insertAdjacentHTML('beforeend','<label>№ '+(i+1)+'<input type="range" min="0" max="380" value="'+(i===2?205:0)+'"><output></output></label>')
+}
+let inputs=[...document.querySelectorAll('#sliders input')],a=-32,b=-19,drag;
+function show(){
+ let s=Math.min(stage.clientWidth/1310,stage.clientHeight/1390)*$('zoom').value/100;
+ world.style.transform='scale3d('+[s,s,s]+') rotateX('+b+'deg) rotateY('+a+'deg)';
+ $('pct').textContent=$('zoom').value+'%';
+ function toggle(el,id){el.style.display=$(id).checked?'block':'none'}
+ toggle(shell,'shell');toggle(fixed,'rails');toggle($('info'),'dims');
+ inputs.forEach((v,j)=>{rows[j].style.transform='translateZ('+v.value+'px)';v.nextElementSibling.textContent=v.value+' мм';groups[j].forEach((el,k)=>toggle(el,['drawers','front','rails'][k]))})
+}
+document.oninput=show;
+document.querySelectorAll('article button').forEach((el,i)=>el.onclick=()=>{
+ [a,b]=[[-32,-19],[0,0],[-90,0],[0,-90],[-32,-19]][i];
+ if(i===4){document.querySelectorAll('input[type=checkbox]').forEach(x=>x.checked=true);$('zoom').value=100;inputs.forEach(v=>v.value=0)}show()});
+$('closeAll').onclick=()=>{inputs.forEach(v=>v.value=0);show()};
+$('inspect').onclick=()=>{a=-90;b=0;$('shell').checked=$('front').checked=$('drawers').checked=false;$('rails').checked=true;$('zoom').value=100;show()};
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,a,b]};
+stage.onpointermove=e=>{if(drag){a=drag[2]+(e.clientX-drag[0])*.55;b=Math.max(-90,Math.min(90,drag[3]-(e.clientY-drag[1])*.5));show()}};
+stage.onlostpointercapture=()=>drag=null;window.onresize=show;show()
+</script></html>
