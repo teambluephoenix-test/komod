@@ -1,0 +1,91 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Комод • разметка по центрам</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:16px;max-width:1080px;background:#f4f4ef;color:#203638;font:15px/1.5 system-ui,sans-serif;accent-color:#00796d}h1,h2,p{margin:0 0 10px}h1{font-size:26px}h2{font-size:18px}small,p{color:#536668}main,section{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin-bottom:14px}article,aside{background:white;border-radius:17px;padding:17px;min-width:0}article{padding:9px}#stage{height:clamp(300px,54vh,510px);position:relative;overflow:hidden;touch-action:none;cursor:grab;background:radial-gradient(#fff,#e4ebe9);border-radius:11px}#world,#world div{position:absolute;transform-style:preserve-3d}#world{top:50%;left:50%}#world i{position:absolute;display:block;border:1px solid #34241155;transform-origin:0 0;backface-visibility:hidden}nav,.opts{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}button{border:0;border-radius:9px;background:#e8efed;color:#174143;padding:10px;font:inherit;cursor:pointer}button:hover,button:active,.primary{background:#09695e;color:white}label{display:flex;gap:5px;align-items:center;min-height:34px}input[type=range]{min-width:40px;width:100%;flex:1;height:30px}output{width:63px;text-align:right;font-variant-numeric:tabular-nums}hr{border:0;border-top:1px solid #dfe6e2;margin:16px 0}table{border-collapse:collapse;width:100%}td,th{padding:7px 0;border-bottom:1px solid #eee;text-align:left}td:last-child,th:last-child{text-align:right;font-weight:600}#info{position:absolute;bottom:7px;left:8px;font-size:12px;background:#ffffffec;padding:4px 8px;border-radius:6px}.blue{color:#116eaa}svg{width:100%;max-height:300px} @media(max-width:740px){main,section{grid-template-columns:1fr}body{padding:9px}button{font-size:14px;padding:9px}nav{justify-content:center}#stage{height:42vh;min-height:300px}}
+input[type=number]{font:inherit;width:85px;padding:7px;border-radius:6px;border:1px solid #9ab5ad}#params label{justify-content:space-between;margin:6px 0}#list td{font-weight:bold;font-size:17px}#list td:nth-child(2){color:#007060}#note{background:#edf6f1;padding:10px;margin-top:8px}a{color:#07675e}ol{padding-left:22px}li{margin:9px 0}#params small{display:block}section{grid-template-columns:1fr 1fr}@media(max-width:740px){section{grid-template-columns:1fr}} </style>
+<h1>Комод · разметка по центрам</h1><p>AKS PLUS H45 · после примерки № 1 · все размеры в мм</p>
+<section><aside id="params"><h2>Оси на стенках комода</h2>
+<label>Старая ось № 1 от дна<input id="origin" type="number" step="any" min="0" max="140" value="94"></label>
+<small>94 — пример. Введи фактическую высоту до подъёма. Измеряй от внутреннего дна до середины широкой планки, без учёта головок винтов.</small>
+<label>Подъём нижнего ящика<input id="rise" type="number" step="any" value="3" min="0" max="10"></label>
+<label>Щель между фасадами<input id="gap" type="number" step="any" value="3" min="0" max="10"></label>
+<label>От верха № 1 до крышки после подъёма<input id="head" type="number" step="any" min="0" max="900" placeholder="замер"></label>
+<small>До нижней плоскости крышки. Измерь от верха фасада слева и справа, укажи меньшее значение. Незаданное поле оставляет расчёт по геометрии.</small></aside>
+<aside><h2>Шуфлядки · отсчёт от дна комода</h2>
+<table><thead><tr><th>№</th><th>Ось на корпусе</th><th>От новой № 1</th></tr></thead><tbody id="list"></tbody></table>
+<div id="note"></div>
+<p style="margin-top:10px"><b>На каждом ящике</b> центр узкой секции на 90 мм вниз от верхней кромки боковины. При ширине планки 23 её края на 78,5 и 101,5 мм от верха.</p>
+<small>Таблица рассчитана для четырёх фасадов по 223 с одинаковым положением осей относительно фасада. У № 3 и верхней пары с доводчиком проверь это отдельно.</small></aside></section>
+<main><article><div id="stage"><div id="world"></div><span id="info">Проём 866 × 887 × 417 мм</span></div>
+<nav><button class="primary">3D</button><button>Спереди</button><button>Сбоку</button><button>Сверху</button><button>Сброс</button></nav>
+<small>Поверните модель пальцем или мышью.</small><noscript>Для вращения откройте файл в браузере с JavaScript.</noscript></article>
+<aside><h2>Выдвижение ящиков</h2><div id="sliders"></div><nav><button id="closeAll">Закрыть все</button><button id="inspect">Показать крепления</button></nav>
+<hr><h2>Вид модели</h2><div class="opts"><label><input id="shell" type="checkbox" checked>Корпус</label><label><input id="front" type="checkbox" checked>Фасады</label><label><input id="drawers" type="checkbox" checked>Ящики</label><label><input id="rails" type="checkbox" checked>Направляющие</label><label><input id="dims" type="checkbox" checked>Размеры</label></div>
+<label>Масштаб<input id="zoom" type="range" min="60" max="200" value="100"><output id="pct">100%</output></label></aside></main>
+
+<section><aside><h2>1 · Подъём нижнего ящика</h2>
+<ol><li>Сними пустой ящик. Проверь след трения на фанере, шляпках крепежа и переднем крае дна. Проверь провисание фанеры в центре.</li>
+<li>Отметь прежнее положение обеих широких планок. Если они параллельны дну, подними каждую на 3 мм спереди и сзади. Узкие планки оставь на месте.</li>
+<li>Если есть вертикальные пазы с достаточным ходом, ослабь крепёж и смести направляющую. Иначе возьми другие штатные отверстия впереди и сзади на целом участке плиты. Не сверли вплотную к старым отверстиям. Новые точки перенеси по планке, выставленной по оси.</li>
+<li>После затяжки проверь ход пустого ящика и просвет под фанерой по всей глубине. Если трение снизу исчезло, а ход тугой, проверь боковой зазор, параллельность и выступающие головки.</li></ol>
+<p>Ширина внизу 867, ящик 843. На сторону доступно 12. При толщине 12,7 возможен поджим 0,7 с каждой стороны. Подъём его не исправит.</p></aside>
+<aside><h2>2 · Контроль фасадов</h2>
+<p>При зазоре 3 шаг равен 223 + 3 = 226. После подъёма № 1 измерь от верхней кромки его фасада до низа крышки. На три шага нужно 678. При замере 683 сверху останется 5.</p>
+<p>Для одинаковых щелей по 3 мм, включая верх, нужно 681 мм. Если меньше, вычти желаемую верхнюю щель из замера и раздели на три, затем вычти 223. Введи полученный зазор выше.</p>
+<p><b>№ 3.</b> Прежние 521 относятся к нижней кромке широкой детали. При высоте 43 центр около 542,5. Не переноси эту оценку на вторую сторону без замера.</p>
+<p>Измерь перепад между верхами фасадов № 1 и № 3 отдельно слева и справа. Каждая сторона должна дать два шага. Подъём стороны равен двум шагам минус её замер. Отрицательное значение означает опускание. Сначала проверь крепление самого фасада и отсутствие перекоса короба.</p>
+<p><b>№ 4.</b> Проверь разницу между верхами фасадов № 1 и № 4 по обеим сторонам. Цель — три шага. Примеряй без нагрузки и проверь полное закрытие доводчика до окончательной фиксации.</p></aside></section>
+<aside><h2>Исходные данные и допущения</h2><p>Проём 867 / 869 / 866 снизу вверх, высота по краям 887, в центре 886, глубина 417. Короб 843 × 180 × 401, фанера около 3. Сверху фасад выступает на 19, снизу по замеру 25, в модели 24 для согласования с высотой 223. Секции 400, наружная 44,5 по каталогу, внутренняя 23, разность нижних кромок 11. Геометрические оси расходятся примерно на 0,25. Оси отверстий проверяй по своим деталям.</p>
+<p>В 3D показан целевой вариант с одинаковыми фасадами, исходным касанием фанеры и одинаковыми направляющими по высоте. Оранжевым выделена верхняя пара. Толщина стенок, форма фурнитуры и ход условны. Смена исходной отметки меняет шкалу разметки, высоту модели задаёт подъём. Для устойчивости закрепи комод к стене и проверяй по одному ящику.</p><a href="./">Старая конструкция</a></aside><script>
+const $=id=>document.getElementById(id),world=$('world'),stage=$('stage'),groups=[],rows=[];
+function group(parent=world){let d=document.createElement('div');parent.append(d);return d}
+function box(parent,x,y,z,w,h,d,color){
+ let b=group(parent);b.style.transform='translate3d('+(x+w/2-433)+'px,'+(443.5-y-h/2)+'px,'+(170-z-d/2)+'px)';
+ for(let [W,H,D,rot,k] of [[w,h,d,'rotateY(0deg)',1],[w,h,d,'rotateY(180deg)',.86],[d,h,w,'rotateY(90deg)',.81],[d,h,w,'rotateY(-90deg)',.9],[w,d,h,'rotateX(90deg)',1.12],[w,d,h,'rotateX(-90deg)',.68]]){
+ let face=document.createElement('i');face.style.cssText='width:'+W+'px;height:'+H+'px;transform:'+rot+' translateZ('+D/2+'px) translate(-50%,-50%);background:rgb('+color.map(n=>Math.round(n*k)).join(',')+')';b.append(face)}
+}
+let wood=[188,141,100],oak=[211,170,127],birch=[229,207,175],white=[250,250,246],steel=[53,130,177],shell=group(),fixed=group();
+for(let x of [-16,866])box(shell,x,-16,0,16,919,417,wood);
+for(let y of [-16,887])box(shell,0,y,0,866,16,417,oak);
+box(shell,0,0,417,866,887,3,wood);
+const pairs=[];for(let i=3;i>=0;i--){
+ let row=group(),body=group(row),front=group(row),track=group(row),base=6+226*i;
+ groups.push([body,front,track]);rows.push(row);
+ box(body,11.5,base-3,0,843,3,401,birch);
+ for(let x of [11.5,838.5])box(body,x,base,0,16,180,401,birch);
+ for(let z of [0,385])box(body,27.5,base,z,811,180,16,birch);
+ box(front,-14,base-24,-18,894,223,18,oak);
+ for(let x of [360,498])box(front,x,base+82,-40,8,10,22,[74,80,81]);
+ box(front,353,base+81,-48,160,12,8,[67,73,73]);
+ let pair=group(fixed);pairs.push(pair)
+ for(let x of [0,862]){
+ box(pair,x,base+67.5,0,4,44.5,400,i===3?[215,104,44]:steel)
+ box(track,x?854.5:7.5,base+78.5,0,4,23,400,[0,146,123])}
+ $('sliders').insertAdjacentHTML('beforeend','<label>№ '+(i+1)+'<input type="range" min="0" max="380" value="'+(i===0?215:0)+'"><output></output></label>')
+}
+let inputs=[...document.querySelectorAll('#sliders input')],a=-32,b=-19,drag;
+function show(){
+let [o,u,g,h]=['origin','rise','gap','head'].map(id=>$(id).valueAsNumber)
+if(['origin','rise','gap','head'].some(id=>!$(id).validity.valid)||![o,u,g].every(Number.isFinite)){$('note').textContent='Проверь поля ввода. Модель показывает предыдущие значения.';$('list').innerHTML='';return}
+let step=223+g,F=x=>Number(x.toFixed(2)).toLocaleString('ru-RU'),topgap=(Number.isFinite(h)?h:886-3-u-180-19)-step*3
+$('list').innerHTML=[0,1,2,3].map(i=>'<tr><td>'+(i+1)+'</td><td>'+F(o+u+step*i)+'</td><td>+'+F(step*i)+'</td></tr>').join('')
+$('note').textContent='Шаг '+F(step)+' мм. '+(Number.isFinite(h)?'По замеру':'Оценка по центру')+' сверху '+F(topgap)+' мм.'+(topgap<2||g<2?' Мало места, сначала проверь фасады.':' Проверь с двух сторон.')
+$('info').textContent='Подъём '+F(u)+' мм · шаг '+F(step)+' мм'
+rows.forEach((v,j)=>{let dy=-((u-3)+(3-j)*(g-3));v.style.top=pairs[j].style.top=dy+'px'})
+
+ let s=Math.min(stage.clientWidth/1310,stage.clientHeight/1390)*$('zoom').value/100;
+ world.style.transform='scale3d('+[s,s,s]+') rotateX('+b+'deg) rotateY('+a+'deg)';
+ $('pct').textContent=$('zoom').value+'%';
+ function toggle(el,id){el.style.display=$(id).checked?'block':'none'}
+ toggle(shell,'shell');toggle(fixed,'rails');toggle($('info'),'dims');
+ inputs.forEach((v,j)=>{rows[j].style.transform='translateZ('+v.value+'px)';v.nextElementSibling.textContent=v.value+' мм';groups[j].forEach((el,k)=>toggle(el,['drawers','front','rails'][k]))})
+}
+document.oninput=show;
+document.querySelectorAll('article button').forEach((el,i)=>el.onclick=()=>{
+ [a,b]=[[-32,-19],[0,0],[-90,0],[0,-90],[-32,-19]][i];
+ if(i===4){document.querySelectorAll('input[type=checkbox]').forEach(x=>x.checked=true);$('zoom').value=100;inputs.forEach(v=>v.value=0)}show()});
+$('closeAll').onclick=()=>{inputs.forEach(v=>v.value=0);show()};
+$('inspect').onclick=()=>{a=-90;b=0;$('shell').checked=$('front').checked=$('drawers').checked=false;$('rails').checked=true;$('zoom').value=100;show()};
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,a,b]};
+stage.onpointermove=e=>{if(drag){a=drag[2]+(e.clientX-drag[0])*.55;b=Math.max(-90,Math.min(90,drag[3]-(e.clientY-drag[1])*.5));show()}};
+stage.onlostpointercapture=()=>drag=null;window.onresize=show;show()
+</script></html>
